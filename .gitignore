@@ -1,7 +1,28 @@
-#python virtual environment
+# --- 1. Python Environment ---
 python_venv/
-
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
 # macOS system files
+.DS_Store
+
+# --- 2. Django Specific ---
+db.sqlite3
+db.sqlite3-journal
+*.log
+local_settings.py
+# Only ignore media if you have large user-uploaded images/files
+# media/
+
+# --- 3. Machine Learning / Data ---
+# We store data in Postgres, but if you download CSVs/Models, ignore them:
+*.csv
+*.h5
+*.pkl
+*.joblib
 .DS_Store
 
 # Python cache files
@@ -12,3 +33,12 @@ __pycache__/
 # IDE settings
 .vscode/
 .idea/
+
+# --- 4. Environment Secrets ---
+.env
+
+# --- 5. Docker ---
+# Note: DO NOT ignore Dockerfile or docker-compose.yml! 
+# You want to track those so others can run your setup.
+# Only ignore local Docker data volumes if you named them in your root:
+postgres_data/

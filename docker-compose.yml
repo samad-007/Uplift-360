@@ -1,0 +1,42 @@
+
+services:
+  # 1. PostgreSQL Database Service
+  db:
+    image: postgres:14-alpine
+    container_name: uplift_db
+    # Environment variables used by both Postgres and Django/App
+    environment:
+      POSTGRES_DB: uplift_360_db
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # 2. Django/Application Service
+  web:
+    build: . 
+    container_name: uplift_web
+    # Overriding the default command to start the Django development server
+    command: python manage.py runserver 0.0.0.0:8000 
+    volumes:
+      # Mounts local project code to the container's working directory
+      - .:/app 
+    ports:
+      - "8000:8000"
+    depends_on:
+      # Ensures the web service waits for the DB to be healthy
+      db:
+        condition: service_healthy 
+    environment:
+      # Pass DB credentials to the Django app via environment variables
+      DB_HOST: db
+
+volumes:
+  postgres_data:

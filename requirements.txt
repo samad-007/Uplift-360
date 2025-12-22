@@ -1,0 +1,8 @@
+pandas
+scikit-uplift # sklift
+scikit-learn
+psycopg2-binary # Driver for PostgreSQL
+sqlalchemy
+django
+djangorestframework
+tensorflow
